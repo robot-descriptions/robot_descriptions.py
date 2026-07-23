@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file.
 
 - Description: Big YAM (URDF, MJCF) (thanks to @nickswalker)
 - Description: Microban (MJCF)
+- Description: PR2 official (URDF) (thanks to @nickswalker)
 - Description: TRON1 PF, SF and WF, TRON1A and TRON1B (URDF) (thanks to @limxdynamics)
 - Description: TRON2 DACH, SF, SFYG, WF and WFYG TRON2A (URDF) (thanks to @limxdynamics)
 - Description: YAM Pro (URDF, MJCF) (thanks to @nickswalker)
@@ -19,6 +20,7 @@ All notable changes to this project will be documented in this file.
 - Bump minimum Python version to 3.11
 - CI: Test core library on Python 3.11 to 3.15
 - Cache paths can have sub-directories, the last of which names the package so that `package://` URIs resolve
+- Description: PR2 (URDF) now warns that it is deprecated and will switch to the official model in a later release (thanks to @nickswalker)
 - Update TRON2 descriptions to tron2-robot-description d81d2a8
 - Update repository commit of Flexiv descriptions
 - Update repository commit of Franka descriptions
