@@ -39,6 +39,7 @@ opts = [
     "pin >=2.6.10",
     "pybullet >=3.2.6",
     "robomeshcat >=1.0.4",
+    "viser >=1.0.16",
     "xacrodoc >=2.0.0",
     "yourdfpy >=0.0.56",
 ]
