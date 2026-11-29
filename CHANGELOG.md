@@ -28,6 +28,10 @@ All notable changes to this project will be documented in this file.
 - Update repository commit of Robotiq 2F-85 v4 description
 - Update repository commit of xArm descriptions
 
+### Fixed
+
+- Print clone messages to stderr so that standard output stays clean for `pull` and other tools that parse it
+
 ### Security
 
 - Bump GitPython to 3.2.1

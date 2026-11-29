@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
+import contextlib
+import io
 import os
 import tempfile
 import unittest
@@ -217,6 +219,28 @@ class TestCloneToDirectory(unittest.TestCase):
             )
             self.assertTrue(clone_1.common_dir, clone_2.common_dir)
             self.assertTrue(clone_1.working_dir, clone_2.working_dir)
+
+    def test_clone_to_directory_keeps_stdout_clean(self):
+        """Clone messages go to stderr so that stdout stays usable."""
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            repo_path = os.path.join(tmp_dir, "test_repo")
+            clone_dir = os.path.join(tmp_dir, "clone")
+            empty_file = os.path.join(repo_path, "foo.bar")
+            repo = git.Repo.init(repo_path)
+            open(empty_file, "wb").close()
+            repo.index.add([empty_file])
+            commit = repo.index.commit("Test initial commit").hexsha
+
+            # An invalid (empty) target directory is recreated, then cloned
+            os.mkdir(clone_dir)
+            stdout, stderr = io.StringIO(), io.StringIO()
+            with (
+                contextlib.redirect_stdout(stdout),
+                contextlib.redirect_stderr(stderr),
+            ):
+                clone_to_directory(repo_path, clone_dir, commit=commit)
+            self.assertEqual(stdout.getvalue(), "")
+            self.assertIn("Cloning", stderr.getvalue())
 
     def test_clone_to_directory_with_different_commit(self):
         """Cloning with pinned commit can move local clone to a new commit."""
