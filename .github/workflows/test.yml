@@ -82,7 +82,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                loader: ["idyntree", "mujoco", "pinocchio", "pybullet", "robomeshcat", "yourdfpy"]
+                loader: ["idyntree", "mujoco", "pinocchio", "pybullet", "robomeshcat", "viser", "yourdfpy"]
 
         steps:
             - name: "Checkout sources"

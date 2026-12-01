@@ -95,6 +95,23 @@ def get_argument_parser() -> argparse.ArgumentParser:
         help="name of the robot description",
     )
 
+    # show_in_viser -----------------------------------------------------------
+    parser_viser = subparsers.add_parser(
+        "show_in_viser",
+        help="load and display a given robot description in viser",
+    )
+    parser_viser.add_argument(
+        "name",
+        help="name of the robot description",
+    )
+    parser_viser.add_argument(
+        "-p",
+        "--port",
+        type=int,
+        default=8080,
+        help="port used by the viser server",
+    )
+
     # show_in_yourdfpy --------------------------------------------------------
     parser_yourdfpy = subparsers.add_parser(
         "show_in_yourdfpy",
@@ -252,6 +269,21 @@ def show_in_pybullet(name: str) -> None:
     pybullet.disconnect()
 
 
+def show_in_viser(name: str, port: int) -> None:
+    """Show a robot description in viser.
+
+    Args:
+        name: Name of the robot description.
+        port: Port used by the viser server.
+    """
+    from robot_descriptions.loaders.viser import show_robot_description
+
+    try:
+        show_robot_description(name, port=port)
+    except ModuleNotFoundError:
+        show_robot_description(f"{name}_description", port=port)
+
+
 def show_in_yourdfpy(
     name: str,
     configuration: List[float],
@@ -338,6 +370,8 @@ def main(argv=None):
         show_in_mujoco(args.name)
     elif args.subcmd == "show_in_pybullet":
         show_in_pybullet(args.name)
+    elif args.subcmd == "show_in_viser":
+        show_in_viser(args.name, args.port)
     elif args.subcmd == "show_in_yourdfpy":
         show_in_yourdfpy(args.name, args.configuration, args.collision)
     elif args.subcmd == "animate":
