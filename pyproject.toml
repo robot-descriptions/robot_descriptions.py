@@ -254,6 +254,19 @@ xacrodoc = ">=2.0.0"
 [tool.pixi.feature.loader-robomeshcat.tasks]
 test-loader-robomeshcat = { cmd = "python -m unittest test_robomeshcat.py", cwd = "tests/loaders" }
 
+[tool.pixi.feature.loader-viser.dependencies]
+numpy = ">=1.23.4"
+pycollada = ">=0.6"
+scipy = "*"
+viser = ">=1.0.16"
+yourdfpy = ">=0.0.56"
+
+[tool.pixi.feature.loader-viser.pypi-dependencies]
+xacrodoc = ">=2.0.0"
+
+[tool.pixi.feature.loader-viser.tasks]
+test-loader-viser = { cmd = "python -m unittest test_viser.py", cwd = "tests/loaders" }
+
 [tool.pixi.feature.loader-yourdfpy.dependencies]
 lxml = "<=4.9.4"
 numpy = ">=1.23.4,<2"
@@ -282,4 +295,5 @@ loader-mujoco = ["loader-mujoco"]
 loader-pinocchio = ["loader-pinocchio"]
 loader-pybullet = ["loader-pybullet"]
 loader-robomeshcat = ["loader-robomeshcat"]
+loader-viser = ["loader-viser"]
 loader-yourdfpy = ["loader-yourdfpy"]
