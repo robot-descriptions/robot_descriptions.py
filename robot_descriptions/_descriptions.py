@@ -1199,6 +1199,16 @@ DESCRIPTIONS: Dict[str, Description] = {
         license_spdx="GPL-3.0",
         license_file="package.xml",
     ),
+    "poppy_humanoid_description": Description(
+        formats={Format.URDF},
+        tags={"humanoid"},
+        robot="Poppy Humanoid",
+        maker="Poppy Project",
+        dof=25,
+        repository="poppy-humanoid",
+        license_spdx="CC-BY-SA-4.0",
+        license_file="hardware/LICENSE.md",
+    ),
     "poppy_torso_description": Description(
         formats={Format.URDF},
         tags={"dual_arm"},

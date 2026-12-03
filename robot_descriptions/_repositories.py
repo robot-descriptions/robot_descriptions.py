@@ -311,6 +311,11 @@ REPOSITORIES: Dict[str, Repository] = {
         commit="7eb32bd385afa11dea5e6a6b6a4a86a0243aaa2b",
         cache_path="poppy_ergo_jr_description",
     ),
+    "poppy-humanoid": Repository(
+        url="https://github.com/poppy-project/poppy-humanoid.git",
+        commit="7e2d9c73c51d5868aeea4b2a9f4c6892d328c149",
+        cache_path="poppy-humanoid",
+    ),
     "poppy_torso_description": Repository(
         url="https://github.com/poppy-project/poppy_torso_description.git",
         commit="6beeec3d76fb72b7548cce7c73aad722f8884522",
