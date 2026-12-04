@@ -2,8 +2,6 @@
 
 """Load a robot description in yourdfpy."""
 
-import os
-from importlib import import_module  # type: ignore
 from typing import Optional
 
 try:
@@ -14,6 +12,7 @@ except ModuleNotFoundError as e:
         "which can be installed by `pip install yourdfpy`"
     ) from e
 
+from .._import import import_description
 from .._xacro import get_urdf_path
 
 
@@ -43,11 +42,7 @@ def load_robot_description(
     Returns:
         Robot model for yourdfpy.
     """
-    if commit is not None:  # technical debt, see #31
-        os.environ["ROBOT_DESCRIPTION_COMMIT"] = commit
-    module = import_module(f"robot_descriptions.{description_name}")
-    if commit is not None:
-        os.environ.pop("ROBOT_DESCRIPTION_COMMIT", None)
+    module = import_description(description_name, commit)
     if not hasattr(module, "URDF_PATH") and not hasattr(module, "XACRO_PATH"):
         raise ValueError(f"{description_name} is not a URDF/Xacro description")
     urdf_path = get_urdf_path(module, xacro_args=xacro_args)

@@ -178,7 +178,7 @@ test = "python -m unittest tests"
 robot_descriptions = { path = ".", editable = true }
 
 [tool.pixi.feature.core.tasks]
-test-core = { cmd = "python -m unittest test_clone_to_cache test_clone_to_directory test_progress_bar test_xacro test_descriptions.TestDescriptions.test_descriptions_are_sorted", cwd = "tests" }
+test-core = { cmd = "python -m unittest test_clone_to_cache test_clone_to_directory test_import_description test_progress_bar test_xacro test_descriptions.TestDescriptions.test_descriptions_are_sorted", cwd = "tests" }
 
 [tool.pixi.feature.py311.dependencies]
 python = "3.11.*"
