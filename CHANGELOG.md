@@ -27,6 +27,13 @@ All notable changes to this project will be documented in this file.
 - Update repository commit of PiPER description
 - Update repository commit of Robotiq 2F-85 v4 description
 - Update repository commit of xArm descriptions
+- Loaders scope the `commit` argument to the current thread or task instead of setting `ROBOT_DESCRIPTION_COMMIT` in the process environment (#31)
+
+### Fixed
+
+- Loaders: Concurrent loads of descriptions at different commits no longer interfere with each other (#31)
+- Loaders: Check out the requested commit even if the description module was already imported without one
+- Loaders: Keep a `ROBOT_DESCRIPTION_COMMIT` environment variable set by the user when loading with an explicit `commit`
 
 ### Security
 
