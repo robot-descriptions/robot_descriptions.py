@@ -28,6 +28,10 @@ All notable changes to this project will be documented in this file.
 - Update repository commit of Robotiq 2F-85 v4 description
 - Update repository commit of xArm descriptions
 
+### Fixed
+
+- MuJoCo: Raise an error when the description fails to load, rather than return `None` (thanks to @VihaanAgarwal)
+
 ### Security
 
 - Bump GitPython to 3.2.1
