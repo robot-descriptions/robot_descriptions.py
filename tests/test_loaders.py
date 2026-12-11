@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 
 import unittest
+from unittest import mock
 
+import mujoco
 import pybullet
 
 from robot_descriptions.loaders.idyntree import (
@@ -31,6 +33,13 @@ class TestLoaders(unittest.TestCase):
 
     def test_mujoco(self):
         self.assertIsNotNone(load_mujoco("cassie_mj_description"))
+
+    def test_mujoco_raises_when_model_does_not_load(self):
+        with mock.patch.object(
+            mujoco.MjModel, "from_xml_path", side_effect=ValueError
+        ):
+            with self.assertRaises(ValueError):
+                load_mujoco("cassie_mj_description")
 
     def test_pinocchio(self):
         self.assertIsNotNone(
