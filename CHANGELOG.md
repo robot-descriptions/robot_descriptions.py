@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 ### Added
 
 - Description: Big YAM (URDF, MJCF) (thanks to @nickswalker)
+- Description: UFACTORY Lite 6 (MJCF)
 - Description: Microban (MJCF)
 - Description: TRON1 PF, SF and WF, TRON1A and TRON1B (URDF) (thanks to @limxdynamics)
 - Description: TRON2 DACH, SF, SFYG, WF and WFYG TRON2A (URDF) (thanks to @limxdynamics)

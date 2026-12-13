@@ -920,6 +920,16 @@ DESCRIPTIONS: Dict[str, Description] = {
         license_spdx="MIT",
         license_file="LICENSE.txt",
     ),
+    "lite6_mj_description": Description(
+        formats={Format.MJCF},
+        tags={"arm"},
+        robot="Lite 6",
+        maker="UFACTORY",
+        dof=6,
+        repository="mujoco_menagerie",
+        license_spdx="BSD-3-Clause",
+        license_file="ufactory_lite6/LICENSE",
+    ),
     "low_cost_robot_arm_mj_description": Description(
         formats={Format.MJCF},
         tags={"arm"},
