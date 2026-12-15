@@ -26,10 +26,12 @@ class TestMuJoCo(unittest.TestCase):
         return test
 
 
+# The Oli MJCF has commas in two quat attributes, which MuJoCo rejects
+BROKEN_UPSTREAM = {"oli_mj_description"}
+
 for name, description in DESCRIPTIONS.items():
     if description.has_mjcf:
-        setattr(
-            TestMuJoCo,
-            f"test_{name}",
-            TestMuJoCo.get_test_for_description(name),
-        )
+        test = TestMuJoCo.get_test_for_description(name)
+        if name in BROKEN_UPSTREAM:
+            test = unittest.expectedFailure(test)
+        setattr(TestMuJoCo, f"test_{name}", test)
