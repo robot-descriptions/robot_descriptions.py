@@ -4,7 +4,9 @@
 
 import os
 import shutil
-from typing import Optional, Union
+from contextlib import contextmanager
+from contextvars import ContextVar
+from typing import Iterator, Optional, Union
 
 import tqdm
 from git import (
@@ -16,6 +18,29 @@ from git import (
 )
 
 from ._repositories import REPOSITORIES
+
+_DESCRIPTION_COMMIT: ContextVar[Optional[str]] = ContextVar(
+    "robot_description_commit", default=None
+)
+
+
+@contextmanager
+def description_commit(commit: Optional[str]) -> Iterator[None]:
+    """Check out a given commit in robot descriptions cloned in this context.
+
+    The commit only applies to the current thread or asyncio task, so that
+    concurrent loads at different commits do not interfere with each other.
+
+    Args:
+        commit: Commit to check out in calls to :func:`clone_to_cache` made
+            within the context, taking precedence over their ``commit``
+            argument. If ``None``, those calls are left unchanged.
+    """
+    token = _DESCRIPTION_COMMIT.set(commit)
+    try:
+        yield
+    finally:
+        _DESCRIPTION_COMMIT.reset(token)
 
 
 class CloneProgressBar(RemoteProgress):
@@ -199,11 +224,18 @@ def clone_to_cache(description_name: str, commit: Optional[str] = None) -> str:
         `~/.cache/robot_descriptions`. This behavior can be overriden by
         setting the `ROBOT_DESCRIPTIONS_CACHE` environment variable to an
         alternative path.
+
+        Within a :func:`description_commit` context, the commit of that
+        context takes precedence over the ``commit`` argument.
     """
     try:
         repository = REPOSITORIES[description_name]
     except KeyError as exn:
         raise ImportError(f"Unknown description: {description_name}") from exn
+
+    scoped_commit = _DESCRIPTION_COMMIT.get()
+    if scoped_commit is not None:
+        commit = scoped_commit
 
     cache_dir = os.path.expanduser(
         os.environ.get(
