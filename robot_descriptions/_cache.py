@@ -4,6 +4,7 @@
 
 import os
 import shutil
+import sys
 from typing import Optional, Union
 
 import tqdm
@@ -150,12 +151,15 @@ def clone_to_directory(
         try:
             clone = Repo(target_dir)
         except InvalidGitRepositoryError:
-            print(f"Repository at {target_dir} is invalid, recreating it...")
+            print(
+                f"Repository at {target_dir} is invalid, recreating it...",
+                file=sys.stderr,
+            )
             shutil.rmtree(target_dir)
             clone = None
 
     if clone is None:
-        print(f"Cloning {repo_url}...")
+        print(f"Cloning {repo_url}...", file=sys.stderr)
         progress_bar = CloneProgressBar()
         if commit is not None:
             os.makedirs(target_dir, exist_ok=True)
@@ -175,11 +179,12 @@ def clone_to_directory(
         except GitCommandError:
             print(
                 f"Commit {commit} not found, "
-                "let's fetch origin and try again..."
+                "let's fetch origin and try again...",
+                file=sys.stderr,
             )
             _fetch_revision_shallow(clone.remote("origin"), commit)
             clone.git.checkout(commit)
-            print(f"Found commit {commit} successfully!")
+            print(f"Found commit {commit} successfully!", file=sys.stderr)
 
     return clone
 
