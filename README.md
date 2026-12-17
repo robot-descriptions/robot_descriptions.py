@@ -61,6 +61,7 @@ uvx --with mujoco-python-viewer robot_descriptions show_in_mujoco go2_mj_descrip
 uvx --with meshcat --with pin robot_descriptions show_in_meshcat go2_description
 uvx --with robomeshcat robot_descriptions show_in_meshcat go2_description
 uvx --with pybullet robot_descriptions show_in_pybullet go2_description
+uvx --with viser --with yourdfpy robot_descriptions show_in_viser go2_description
 uvx --with yourdfpy robot_descriptions show_in_yourdfpy go2_description
 ```
 
@@ -112,6 +113,7 @@ Loading a robot description:
 - [Pinocchio](https://github.com/robot-descriptions/robot_descriptions.py/tree/main/examples/load_in_pinocchio.py)
 - [PyBullet](https://github.com/robot-descriptions/robot_descriptions.py/tree/main/examples/load_in_pybullet.py)
 - [RoboMeshCat](https://github.com/robot-descriptions/robot_descriptions.py/tree/main/examples/load_in_robomeshcat.py)
+- [viser](https://github.com/robot-descriptions/robot_descriptions.py/tree/main/examples/load_in_viser.py)
 - [yourdfpy](https://github.com/robot-descriptions/robot_descriptions.py/tree/main/examples/load_in_yourdfpy.py)
 
 Visualizing a robot description:
@@ -120,6 +122,7 @@ Visualizing a robot description:
 - [MuJoCo](https://github.com/robot-descriptions/robot_descriptions.py/tree/main/examples/show_in_mujoco.py)
 - [PyBullet](https://github.com/robot-descriptions/robot_descriptions.py/tree/main/examples/show_in_pybullet.py)
 - [RoboMeshCat](https://github.com/robot-descriptions/robot_descriptions.py/tree/main/examples/show_in_robomeshcat.py)
+- [viser](https://github.com/robot-descriptions/robot_descriptions.py/tree/main/examples/show_in_viser.py)
 - [yourdfpy](https://github.com/robot-descriptions/robot_descriptions.py/tree/main/examples/show_in_yourdfpy.py)
 
 ## Descriptions

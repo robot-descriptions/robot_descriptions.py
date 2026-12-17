@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+- CLI: `show_in_viser` command to visualize URDF descriptions and their SRDF metadata in viser (thanks to @nickswalker)
 - Description: Big YAM (URDF, MJCF) (thanks to @nickswalker)
 - Description: Microban (MJCF)
 - Description: Poppy Humanoid (URDF) (thanks to @nickswalker)
@@ -14,6 +15,7 @@ All notable changes to this project will be documented in this file.
 - Description: YAM Pro (URDF, MJCF) (thanks to @nickswalker)
 - Description: YAM Ultra v1 (URDF, MJCF) (thanks to @nickswalker)
 - Description: YAM Ultra v2 (URDF, MJCF) (thanks to @nickswalker)
+- Loader: viser (thanks to @nickswalker)
 
 ### Changed
 
