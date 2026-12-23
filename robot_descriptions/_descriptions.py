@@ -1247,6 +1247,16 @@ DESCRIPTIONS: Dict[str, Description] = {
         license_spdx="NASA-1.3",
         license_file="README.md",
     ),
+    "rbq10_mj_description": Description(
+        formats={Format.MJCF},
+        tags={"quadruped"},
+        robot="RBQ-10",
+        maker="Rainbow Robotics",
+        dof=12,
+        repository="mujoco_menagerie",
+        license_spdx="Apache-2.0",
+        license_file="rainbow_robotics_rbq10/LICENSE",
+    ),
     "rby1_description": Description(
         formats={Format.URDF},
         tags={"mobile_manipulator"},
