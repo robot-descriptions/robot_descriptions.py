@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
 - Description: Big YAM (URDF, MJCF) (thanks to @nickswalker)
 - Description: Microban (MJCF)
 - Description: Poppy Humanoid (URDF) (thanks to @nickswalker)
+- Description: RBQ-10 (MJCF)
 - Description: TRON1 PF, SF and WF, TRON1A and TRON1B (URDF) (thanks to @limxdynamics)
 - Description: TRON2 DACH, SF, SFYG, WF and WFYG TRON2A (URDF) (thanks to @limxdynamics)
 - Description: YAM Pro (URDF, MJCF) (thanks to @nickswalker)
@@ -24,6 +25,7 @@ All notable changes to this project will be documented in this file.
 - Update repository commit of Flexiv descriptions
 - Update repository commit of Franka descriptions
 - Update repository commit of I2RT description to v1.3.6 and URDF path of YAM description
+- Update repository commit of MuJoCo Menagerie
 - Update repository commit of OpenArm descriptions (URDF and MJCF)
 - Update repository commit of PiPER description
 - Update repository commit of Robotiq 2F-85 v4 description

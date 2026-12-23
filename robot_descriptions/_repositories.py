@@ -253,7 +253,7 @@ REPOSITORIES: Dict[str, Repository] = {
     ),
     "mujoco_menagerie": Repository(
         url="https://github.com/deepmind/mujoco_menagerie.git",
-        commit="feadf76d42f8a2162426f7d226a3b539556b3bf5",
+        commit="f88d48651e3a90aaac4bd5e4c701f20c41797f92",
         cache_path="mujoco_menagerie",
     ),
     "nao_robot": Repository(
