@@ -16,7 +16,7 @@ PACKAGE_PATH: str = _path.join(REPOSITORY_PATH, "GRX", "GR1", "GR1T1")
 
 URDF_PATH: str = _path.join(PACKAGE_PATH, "urdf", "GR1T1_nohand.urdf")
 
-URDF_PATH_NO_HAND: str = _path.join(PACKAGE_PATH, "urdf", "GR1T1_no_hand.urdf")
+URDF_PATH_NO_HAND: str = _path.join(PACKAGE_PATH, "urdf", "GR1T1_nohand.urdf")
 
 URDF_PATH_FOURIER_HAND: str = _path.join(
     PACKAGE_PATH, "urdf", "GR1T1_fourier_hand_6dof.urdf"
@@ -26,4 +26,4 @@ URDF_PATH_INSPIRE_HAND: str = _path.join(
     PACKAGE_PATH, "urdf", "GR1T1_inspire_hand.urdf"
 )
 
-URDF_PATH_JAW: str = _path.join(PACKAGE_PATH, "GR1T1_jaw.urdf")
+URDF_PATH_JAW: str = _path.join(PACKAGE_PATH, "urdf", "GR1T1_jaw.urdf")

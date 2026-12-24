@@ -62,6 +62,14 @@ class TestDescriptions(unittest.TestCase):
                     f"SRDF path {srdf_path} does not exist in {description}",
                 )
 
+            # Description-specific paths, such as URDF_PATH_LEFT
+            for attr, path in vars(description).items():
+                if attr.startswith(("MJCF_PATH_", "SRDF_PATH_", "URDF_PATH_")):
+                    self.assertTrue(
+                        os.path.exists(path),
+                        f"{attr} {path} does not exist in {description}",
+                    )
+
             if desc.license_file is not None:
                 license_path = os.path.join(
                     description.REPOSITORY_PATH, desc.license_file
