@@ -99,6 +99,11 @@ REPOSITORIES: Dict[str, Repository] = {
         commit="564352e35a0aba0d5e239d4341b851231175dbdc",
         cache_path="cookie_description",
     ),
+    "deep_robotics_model": Repository(
+        url="https://github.com/DeepRoboticsLab/deep_robotics_model.git",
+        commit="b428a57aefbbd8955e6a610dd3bebd92c2e8cbf5",
+        cache_path="deep_robotics_model",
+    ),
     "differentiable-robot-model": Repository(
         url="https://github.com/facebookresearch/differentiable-robot-model",
         commit="d7bd1b3b8ef1d6dabe9b68474a622185c510e112",

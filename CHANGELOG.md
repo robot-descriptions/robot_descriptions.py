@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+- Descriptions: DEEP Robotics DR02 Standard, Lite3 and M20 (URDF)
 - Description: Big YAM (URDF, MJCF) (thanks to @nickswalker)
 - Description: Microban (MJCF)
 - Description: Poppy Humanoid (URDF) (thanks to @nickswalker)
