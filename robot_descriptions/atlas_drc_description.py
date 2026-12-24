@@ -19,5 +19,5 @@ URDF_PATH: str = _path.join(PACKAGE_PATH, "urdf", "atlas_convex_hull.urdf")
 # Description-specific paths
 
 URDF_PATH_MINIMUM_CONTACT: str = _path.join(
-    PACKAGE_PATH, "urdf", "atlas_minimum_contact.urdf"
+    PACKAGE_PATH, "urdf", "atlas_minimal_contact.urdf"
 )

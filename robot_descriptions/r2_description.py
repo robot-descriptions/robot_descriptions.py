@@ -52,20 +52,20 @@ URDF_PATH_C6_DYNAMICS: str = _path.join(
 )
 
 URDF_PATH_C_SIM_FULL_CONTROL: str = _path.join(
-    PACKAGE_PATH, "robots", "r2c_sim_full_control.urdf"
+    PACKAGE_PATH, "robots", "r2c_sim_full_control.urdf.urdf"
 )
 URDF_PATH_C_SIM_FULL_DYNAMICS: str = _path.join(
-    PACKAGE_PATH, "robots", "r2c_sim_full_dynamics.urdf"
+    PACKAGE_PATH, "robots", "r2c_sim_full_dynamics.urdf.urdf"
 )
 URDF_PATH_C_SIM_LEGS_CONTROL: str = _path.join(
-    PACKAGE_PATH, "robots", "r2c_sim_legs_control.urdf"
+    PACKAGE_PATH, "robots", "r2c_sim_legs_control.urdf.urdf"
 )
 URDF_PATH_C_SIM_LEGS_DYNAMICS: str = _path.join(
-    PACKAGE_PATH, "robots", "r2c_sim_legs_dynamics.urdf"
+    PACKAGE_PATH, "robots", "r2c_sim_legs_dynamics.urdf.urdf"
 )
 URDF_PATH_C_SIM_UPPERBODY_CONTROL: str = _path.join(
-    PACKAGE_PATH, "robots", "r2c_sim_upperbody_control.urdf"
+    PACKAGE_PATH, "robots", "r2c_sim_upperbody_control.urdf.urdf"
 )
 URDF_PATH_C_SIM_UPPERBODY_DYNAMICS: str = _path.join(
-    PACKAGE_PATH, "robots", "r2c_sim_upperbody_dynamics.urdf"
+    PACKAGE_PATH, "robots", "r2c_sim_upperbody_dynamics.urdf.urdf"
 )

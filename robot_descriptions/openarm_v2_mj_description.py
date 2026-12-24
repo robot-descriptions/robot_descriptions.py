@@ -18,6 +18,6 @@ MJCF_PATH: str = _path.join(PACKAGE_PATH, "openarm_bimanual.xml")
 
 # Description-specific paths
 
-MJCF_PATH_CELL: str = _path.join(PACKAGE_PATH, "cell.xml")
+MJCF_PATH_CELL: str = _path.join(PACKAGE_PATH, "cell", "cell.xml")
 
-MJCF_PATH_PEDESTAL: str = _path.join(PACKAGE_PATH, "pedestal.xml")
+MJCF_PATH_PEDESTAL: str = _path.join(PACKAGE_PATH, "pedestal", "pedestal.xml")

@@ -23,6 +23,10 @@ URDF_PATH: str = _path.join(PACKAGE_PATH, "urdf", "aero_hand_open_left.urdf")
 
 # Description-specific paths
 
-URDF_PATH_LEFT: str = _path.join(PACKAGE_PATH, "aero_hand_open_left.urdf")
+URDF_PATH_LEFT: str = _path.join(
+    PACKAGE_PATH, "urdf", "aero_hand_open_left.urdf"
+)
 
-URDF_PATH_RIGHT: str = _path.join(PACKAGE_PATH, "aero_hand_open_left.urdf")
+URDF_PATH_RIGHT: str = _path.join(
+    PACKAGE_PATH, "urdf", "aero_hand_open_right.urdf"
+)

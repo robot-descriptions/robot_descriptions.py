@@ -29,6 +29,10 @@ All notable changes to this project will be documented in this file.
 - Update repository commit of Robotiq 2F-85 v4 description
 - Update repository commit of xArm descriptions
 
+### Fixed
+
+- Description: Fix description-specific paths of Aero Hand Open, Atlas DRC (v3), GR-1, OpenArm v2 (MJCF) and Robonaut 2 that pointed to missing files
+
 ### Security
 
 - Bump GitPython to 3.2.1
