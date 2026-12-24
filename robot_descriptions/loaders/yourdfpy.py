@@ -3,8 +3,9 @@
 """Load a robot description in yourdfpy."""
 
 import os
+from functools import partial
 from importlib import import_module  # type: ignore
-from typing import Optional
+from typing import List, Optional
 
 try:
     import yourdfpy
@@ -14,7 +15,26 @@ except ModuleNotFoundError as e:
         "which can be installed by `pip install yourdfpy`"
     ) from e
 
+from .._package_dirs import get_package_dirs
 from .._xacro import get_urdf_path
+
+
+def _find_mesh(fname: str, package_dirs: List[str]) -> str:
+    """Find the file that a mesh filename in a URDF refers to.
+
+    Args:
+        fname: Mesh filename, either a `package://` URI or a path.
+        package_dirs: Package directories, starting with the package path.
+
+    Returns:
+        Path to the mesh file, or `fname` if it is not found.
+    """
+    relative_path = fname.removeprefix("package://")
+    for package_dir in package_dirs:
+        path = os.path.join(package_dir, relative_path)
+        if os.path.isfile(path):
+            return path
+    return yourdfpy.filename_handler_magic(fname, dir=package_dirs[0])
 
 
 def load_robot_description(
@@ -52,8 +72,8 @@ def load_robot_description(
         raise ValueError(f"{description_name} is not a URDF/Xacro description")
     urdf_path = get_urdf_path(module, xacro_args=xacro_args)
 
-    return yourdfpy.URDF.load(
-        urdf_path,
-        mesh_dir=module.PACKAGE_PATH,
-        **kwargs,
+    kwargs.setdefault(
+        "filename_handler",
+        partial(_find_mesh, package_dirs=get_package_dirs(module)),
     )
+    return yourdfpy.URDF.load(urdf_path, **kwargs)
