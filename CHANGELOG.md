@@ -29,6 +29,10 @@ All notable changes to this project will be documented in this file.
 - Update repository commit of Robotiq 2F-85 v4 description
 - Update repository commit of xArm descriptions
 
+### Fixed
+
+- yourdfpy: Find meshes relative to the URDF file or in another package of the repository
+
 ### Security
 
 - Bump GitPython to 3.2.1
