@@ -319,6 +319,7 @@ Descriptions may appear in more than one category when tags overlap.
 | `berkeley_humanoid_description`    | Berkeley Humanoid | Hybrid Robotics     |     | URDF       | [BSD-3-Clause](https://github.com/HybridRobotics/berkeley_humanoid_description/blob/d0d13d3f81d795480e25ed1910eaf83d5f0a1d0b/package.xml) |
 | `booster_t1_description`           | Booster T1        | Booster Robotics    |     | URDF       | [Apache-2.0](https://github.com/BoosterRobotics/booster_gym/blob/687a33d08b08875fe45dc8d91b54db83766df8b9/LICENSE)                        |
 | `booster_t1_mj_description`        | Booster T1        | Booster Robotics    |     | MJCF       | [Apache-2.0](https://github.com/deepmind/mujoco_menagerie/blob/feadf76d42f8a2162426f7d226a3b539556b3bf5/booster_t1/LICENSE)               |
+| `dr02_standard_description`        | DR02 Standard     | DEEP Robotics       | 21  | URDF       | [BSD-3-Clause](https://github.com/DeepRoboticsLab/deep_robotics_model/blob/b428a57aefbbd8955e6a610dd3bebd92c2e8cbf5/LICENSE.txt)          |
 | `draco3_description`               | Draco3            | Apptronik           |     | URDF       | [BSD-2-Clause](https://github.com/shbang91/draco3_description/blob/5afd19733d7b3e9f1135ba93e0aad90ed1a24cc7/LICENSE)                      |
 | `elf2_description`                 | Elf2              | BXI Robotics        |     | URDF       | [Apache-2.0](https://github.com/bxirobotics/robot_models/blob/eabe24ce937f8e633077a163b883e92e8996c36e/LICENSE)                           |
 | `elf2_mj_description`              | Elf2              | BXI Robotics        |     | MJCF       | [Apache-2.0](https://github.com/bxirobotics/robot_models/blob/eabe24ce937f8e633077a163b883e92e8996c36e/LICENSE)                           |
@@ -412,6 +413,8 @@ Descriptions may appear in more than one category when tags overlap.
 | `go2_mj_description`       | Go2          | UNITREE Robotics | 12  | MJCF       | [BSD-3-Clause](https://github.com/deepmind/mujoco_menagerie/blob/feadf76d42f8a2162426f7d226a3b539556b3bf5/unitree_go2/LICENSE)             |
 | `hyq_description`          | HyQ          | IIT              | 12  | URDF, SRDF | [Apache-2.0](https://github.com/Gepetto/example-robot-data/blob/d0d9098d752014aec3725b07766962acf06c5418/robots/hyq_description/README.md) |
 | `laikago_description`      | Laikago      | UNITREE Robotics | 12  | URDF       | [BSD-3-Clause](https://github.com/unitreerobotics/unitree_mujoco/blob/f3300ff1bf0ab9efbea0162717353480d9b05d73/LICENSE)                    |
+| `lite3_description`        | Lite3        | DEEP Robotics    | 12  | URDF       | [BSD-3-Clause](https://github.com/DeepRoboticsLab/deep_robotics_model/blob/b428a57aefbbd8955e6a610dd3bebd92c2e8cbf5/LICENSE.txt)           |
+| `m20_description`          | M20          | DEEP Robotics    | 16  | URDF       | [BSD-3-Clause](https://github.com/DeepRoboticsLab/deep_robotics_model/blob/b428a57aefbbd8955e6a610dd3bebd92c2e8cbf5/LICENSE.txt)           |
 | `mini_cheetah_description` | Mini Cheetah | MIT              | 12  | URDF       | [BSD](https://github.com/Derek-TH-Wang/mini_cheetah_urdf/blob/1988bceb26e81f28594a16e7d5e6abe5cbb27ace/package.xml)                        |
 | `minitaur_description`     | Minitaur     | Ghost Robotics   | 16  | URDF       | [BSD-2-Clause](https://github.com/bulletphysics/bullet3/blob/7dee3436e747958e7088dfdcea0e4ae031ce619e/data/quadruped/license.txt)          |
 | `solo_description`         | Solo         | ODRI             | 12  | URDF, SRDF | [BSD-3-Clause](https://github.com/Gepetto/example-robot-data/blob/d0d9098d752014aec3725b07766962acf06c5418/LICENSE)                        |
@@ -421,22 +424,23 @@ Descriptions may appear in more than one category when tags overlap.
 
 ### Wheeled
 
-| Name                               | Robot               | Maker            | DOF | Format     | License                                                                                                                     |
-|------------------------------------|---------------------|------------------|-----|------------|-----------------------------------------------------------------------------------------------------------------------------|
-| `cookie_description`               | Cookie              | Upkie Project    | 6   | URDF       | [Apache-2.0](https://codeberg.org/upkie/cookie_description/blob/564352e35a0aba0d5e239d4341b851231175dbdc/LICENSE)           |
-| `rsk_description`                  | RSK Omnidirectional | Robot Soccer Kit |     | URDF       | [MIT](https://github.com/Rhoban/onshape-to-robot-examples/blob/911abb069c781e4c717c10643b975f55f7a64fe8/README.md)          |
-| `rsk_mj_description`               | RSK Omnidirectional | Robot Soccer Kit |     | MJCF       | [MIT](https://github.com/deepmind/mujoco_menagerie/blob/feadf76d42f8a2162426f7d226a3b539556b3bf5/robot_soccer_kit/LICENSE)  |
-| `tron1_wf_tron1a_description`      | TRON1 WF TRON1A     | LimX Dynamics    |     | URDF       | [Apache-2.0](https://github.com/limxdynamics/tron1-robot-description/blob/5b97add1f3b461c9ed26ff2ff2f5025cc6ee4316/LICENSE) |
-| `tron1_wf_tron1a_mj_description`   | TRON1 WF TRON1A     | LimX Dynamics    |     | MJCF       | [Apache-2.0](https://github.com/limxdynamics/tron1-robot-description/blob/5b97add1f3b461c9ed26ff2ff2f5025cc6ee4316/LICENSE) |
-| `tron1_wf_tron1b_description`      | TRON1 WF TRON1B     | LimX Dynamics    |     | URDF       | [Apache-2.0](https://github.com/limxdynamics/tron1-robot-description/blob/5b97add1f3b461c9ed26ff2ff2f5025cc6ee4316/LICENSE) |
-| `tron1_wf_tron1b_mj_description`   | TRON1 WF TRON1B     | LimX Dynamics    |     | MJCF       | [Apache-2.0](https://github.com/limxdynamics/tron1-robot-description/blob/5b97add1f3b461c9ed26ff2ff2f5025cc6ee4316/LICENSE) |
-| `tron2_wf_tron2a_description`      | TRON2 WF TRON2A     | LimX Dynamics    |     | URDF       | [Apache-2.0](https://github.com/limxdynamics/tron2-robot-description/blob/d81d2a83a3c718bc68deca4e8804fdc984dc34f7/LICENSE) |
-| `tron2_wf_tron2a_mj_description`   | TRON2 WF TRON2A     | LimX Dynamics    |     | MJCF       | [Apache-2.0](https://github.com/limxdynamics/tron2-robot-description/blob/d81d2a83a3c718bc68deca4e8804fdc984dc34f7/LICENSE) |
-| `tron2_wfyg_tron2a_description`    | TRON2 WFYG TRON2A   | LimX Dynamics    |     | URDF       | [Apache-2.0](https://github.com/limxdynamics/tron2-robot-description/blob/d81d2a83a3c718bc68deca4e8804fdc984dc34f7/LICENSE) |
-| `tron2_wfyg_tron2a_mj_description` | TRON2 WFYG TRON2A   | LimX Dynamics    |     | MJCF       | [Apache-2.0](https://github.com/limxdynamics/tron2-robot-description/blob/d81d2a83a3c718bc68deca4e8804fdc984dc34f7/LICENSE) |
-| `upkie_description`                | Upkie               | Upkie Project    | 6   | URDF       | [Apache-2.0](https://github.com/upkie/upkie_description/blob/19a91ce69cab6742c613cab104986e3f8a18d6a5/LICENSE)              |
-| `wl_p311d_description`             | WL P311D            | LimX Dynamics    |     | URDF, SRDF | [Apache-2.0](https://github.com/limxdynamics/robot-description/blob/a097533372a08298d45af391cbdfc2fd2dc3da6f/LICENSE)       |
-| `wl_p311e_description`             | WL P311E            | LimX Dynamics    |     | URDF, SRDF | [Apache-2.0](https://github.com/limxdynamics/robot-description/blob/a097533372a08298d45af391cbdfc2fd2dc3da6f/LICENSE)       |
+| Name                               | Robot               | Maker            | DOF | Format     | License                                                                                                                          |
+|------------------------------------|---------------------|------------------|-----|------------|----------------------------------------------------------------------------------------------------------------------------------|
+| `cookie_description`               | Cookie              | Upkie Project    | 6   | URDF       | [Apache-2.0](https://codeberg.org/upkie/cookie_description/blob/564352e35a0aba0d5e239d4341b851231175dbdc/LICENSE)                |
+| `m20_description`                  | M20                 | DEEP Robotics    | 16  | URDF       | [BSD-3-Clause](https://github.com/DeepRoboticsLab/deep_robotics_model/blob/b428a57aefbbd8955e6a610dd3bebd92c2e8cbf5/LICENSE.txt) |
+| `rsk_description`                  | RSK Omnidirectional | Robot Soccer Kit |     | URDF       | [MIT](https://github.com/Rhoban/onshape-to-robot-examples/blob/911abb069c781e4c717c10643b975f55f7a64fe8/README.md)               |
+| `rsk_mj_description`               | RSK Omnidirectional | Robot Soccer Kit |     | MJCF       | [MIT](https://github.com/deepmind/mujoco_menagerie/blob/feadf76d42f8a2162426f7d226a3b539556b3bf5/robot_soccer_kit/LICENSE)       |
+| `tron1_wf_tron1a_description`      | TRON1 WF TRON1A     | LimX Dynamics    |     | URDF       | [Apache-2.0](https://github.com/limxdynamics/tron1-robot-description/blob/5b97add1f3b461c9ed26ff2ff2f5025cc6ee4316/LICENSE)      |
+| `tron1_wf_tron1a_mj_description`   | TRON1 WF TRON1A     | LimX Dynamics    |     | MJCF       | [Apache-2.0](https://github.com/limxdynamics/tron1-robot-description/blob/5b97add1f3b461c9ed26ff2ff2f5025cc6ee4316/LICENSE)      |
+| `tron1_wf_tron1b_description`      | TRON1 WF TRON1B     | LimX Dynamics    |     | URDF       | [Apache-2.0](https://github.com/limxdynamics/tron1-robot-description/blob/5b97add1f3b461c9ed26ff2ff2f5025cc6ee4316/LICENSE)      |
+| `tron1_wf_tron1b_mj_description`   | TRON1 WF TRON1B     | LimX Dynamics    |     | MJCF       | [Apache-2.0](https://github.com/limxdynamics/tron1-robot-description/blob/5b97add1f3b461c9ed26ff2ff2f5025cc6ee4316/LICENSE)      |
+| `tron2_wf_tron2a_description`      | TRON2 WF TRON2A     | LimX Dynamics    |     | URDF       | [Apache-2.0](https://github.com/limxdynamics/tron2-robot-description/blob/d81d2a83a3c718bc68deca4e8804fdc984dc34f7/LICENSE)      |
+| `tron2_wf_tron2a_mj_description`   | TRON2 WF TRON2A     | LimX Dynamics    |     | MJCF       | [Apache-2.0](https://github.com/limxdynamics/tron2-robot-description/blob/d81d2a83a3c718bc68deca4e8804fdc984dc34f7/LICENSE)      |
+| `tron2_wfyg_tron2a_description`    | TRON2 WFYG TRON2A   | LimX Dynamics    |     | URDF       | [Apache-2.0](https://github.com/limxdynamics/tron2-robot-description/blob/d81d2a83a3c718bc68deca4e8804fdc984dc34f7/LICENSE)      |
+| `tron2_wfyg_tron2a_mj_description` | TRON2 WFYG TRON2A   | LimX Dynamics    |     | MJCF       | [Apache-2.0](https://github.com/limxdynamics/tron2-robot-description/blob/d81d2a83a3c718bc68deca4e8804fdc984dc34f7/LICENSE)      |
+| `upkie_description`                | Upkie               | Upkie Project    | 6   | URDF       | [Apache-2.0](https://github.com/upkie/upkie_description/blob/19a91ce69cab6742c613cab104986e3f8a18d6a5/LICENSE)                   |
+| `wl_p311d_description`             | WL P311D            | LimX Dynamics    |     | URDF, SRDF | [Apache-2.0](https://github.com/limxdynamics/robot-description/blob/a097533372a08298d45af391cbdfc2fd2dc3da6f/LICENSE)            |
+| `wl_p311e_description`             | WL P311E            | LimX Dynamics    |     | URDF, SRDF | [Apache-2.0](https://github.com/limxdynamics/robot-description/blob/a097533372a08298d45af391cbdfc2fd2dc3da6f/LICENSE)            |
 <!-- END GENERATED DESCRIPTION TABLES -->
 
 ## Contributing
