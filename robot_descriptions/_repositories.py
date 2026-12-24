@@ -441,6 +441,12 @@ REPOSITORIES: Dict[str, Repository] = {
         commit="267182b8521c8d6a631bab1fe63836873237a525",
         cache_path="unitree_ros",
     ),
+    # H2 requires a newer revision that also changes existing H1_2 collisions.
+    "unitree_ros-h2": Repository(
+        url="https://github.com/unitreerobotics/unitree_ros.git",
+        commit="743b282fe037feace1e4a4b7e3439fbbdb16c4b6",
+        cache_path="unitree_ros-h2",
+    ),
     "Universal_Robots_ROS2_Description": Repository(
         url="https://github.com/UniversalRobots/Universal_Robots_ROS2_Description.git",
         commit="22f055da2fa7e2158254426107d1f257fd56aebb",

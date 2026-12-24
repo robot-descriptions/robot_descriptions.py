@@ -729,6 +729,16 @@ DESCRIPTIONS: Dict[str, Description] = {
         license_spdx="BSD-3-Clause",
         license_file="unitree_h1/LICENSE",
     ),
+    "h2_description": Description(
+        formats={Format.URDF},
+        tags={"humanoid"},
+        robot="H2",
+        maker="UNITREE Robotics",
+        dof=31,
+        repository="unitree_ros-h2",
+        license_spdx="BSD-3-Clause",
+        license_file="LICENSE",
+    ),
     "hsrb_description": Description(
         formats={Format.URDF},
         tags={"mobile_manipulator"},
