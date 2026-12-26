@@ -1,13 +1,40 @@
 # SPDX-License-Identifier: Apache-2.0
 
+import tempfile
 import types
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import pybullet
 
 from robot_descriptions._descriptions import DESCRIPTIONS
 from robot_descriptions.loaders.pybullet import load_robot_description
+
+
+class TestPyBulletClient(unittest.TestCase):
+    """Check loading without a connection to the default server."""
+
+    @patch("robot_descriptions.loaders.pybullet.import_module")
+    def test_search_path_uses_selected_client(self, import_module_mock):
+        """Resolve a relative URDF in a second, independent simulation."""
+        default = pybullet.connect(pybullet.DIRECT)
+        client = pybullet.connect(pybullet.DIRECT)
+        pybullet.disconnect(default)
+        self.addCleanup(pybullet.disconnect, client)
+        with tempfile.TemporaryDirectory() as directory:
+            urdf = Path(directory) / "client_test.urdf"
+            urdf.write_text(
+                '<robot name="test"><link name="base"/></robot>',
+                encoding="utf-8",
+            )
+            import_module_mock.return_value = types.SimpleNamespace(
+                PACKAGE_PATH=directory, URDF_PATH=urdf.name
+            )
+
+            load_robot_description("test_description", physicsClientId=client)
+
+            self.assertEqual(pybullet.getNumBodies(physicsClientId=client), 1)
 
 
 class TestPyBullet(unittest.TestCase):
