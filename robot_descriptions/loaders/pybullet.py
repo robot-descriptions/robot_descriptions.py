@@ -47,6 +47,8 @@ def load_robot_description(
         raise ValueError(f"{description_name} is not a URDF/Xacro description")
     urdf_path = get_urdf_path(module, xacro_args=xacro_args)
 
-    pybullet.setAdditionalSearchPath(module.PACKAGE_PATH)
+    pybullet.setAdditionalSearchPath(
+        module.PACKAGE_PATH, physicsClientId=kwargs.get("physicsClientId", 0)
+    )
     robot = pybullet.loadURDF(urdf_path, **kwargs)
     return robot

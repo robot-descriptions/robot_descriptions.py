@@ -29,6 +29,10 @@ All notable changes to this project will be documented in this file.
 - Update repository commit of Robotiq 2F-85 v4 description
 - Update repository commit of xArm descriptions
 
+### Fixed
+
+- PyBullet: Set the search path on the selected physics client
+
 ### Security
 
 - Bump GitPython to 3.2.1
