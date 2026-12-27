@@ -5,6 +5,7 @@ import shutil
 import tempfile
 import types
 import unittest
+from contextlib import chdir
 from unittest.mock import patch
 
 from robot_descriptions._descriptions import DESCRIPTION_FORMATS
@@ -115,6 +116,36 @@ class TestXacro(unittest.TestCase):
         ):
             with self.assertRaises(ModuleNotFoundError):
                 get_urdf_path(module)
+
+    def test_relative_source_resolves_before_changing_directory(self):
+        source_dir = os.path.join(self.cache_dir, "source")
+        os.makedirs(source_dir)
+        source = os.path.join(source_dir, "robot.urdf.xacro")
+        with open(source, "w", encoding="utf-8") as stream:
+            stream.write("<robot name='test'/>")
+
+        def read_source(path, subargs):
+            self.assertTrue(os.path.samefile(path, source))
+            return _FakeDoc()
+
+        fake = types.SimpleNamespace(
+            XacroDoc=types.SimpleNamespace(from_file=read_source)
+        )
+        module = types.SimpleNamespace(
+            __name__="robot_descriptions.test_description",
+            XACRO_PATH=os.path.join("source", "robot.urdf.xacro"),
+            PACKAGE_PATH=source_dir,
+        )
+        with (
+            chdir(self.cache_dir),
+            patch(
+                "robot_descriptions._xacro.import_module", return_value=fake
+            ),
+        ):
+            path = get_urdf_path(module)
+            self.assertTrue(os.path.samefile(os.getcwd(), self.cache_dir))
+            module.XACRO_PATH = source
+            self.assertEqual(get_urdf_path(module), path)
 
     def test_xacro_generated_once_then_reused(self):
         input_dir = tempfile.mkdtemp(prefix="robot_descriptions_xacro_")

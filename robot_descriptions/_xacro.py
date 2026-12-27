@@ -112,6 +112,8 @@ def _generate_xacro_output_path(
     xacro_path: str,
     xacro_args: dict[str, str],
 ) -> str:
+    # Resolve once before entering the source directory for relative includes.
+    xacro_path = os.path.abspath(xacro_path)
     if not os.path.exists(xacro_path):
         raise FileNotFoundError(
             f"Xacro path {xacro_path} does not exist in {module.__name__}"
