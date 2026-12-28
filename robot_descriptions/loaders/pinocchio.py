@@ -56,7 +56,7 @@ def load_robot_description(
         urdf_path = get_urdf_path(module, xacro_args=xacro_args)
         robot = pin.RobotWrapper.BuildFromURDF(
             filename=urdf_path,
-            package_dirs=get_package_dirs(module),
+            package_dirs=get_package_dirs(module, urdf_path),
             root_joint=root_joint,
         )
     elif hasattr(module, "MJCF_PATH"):

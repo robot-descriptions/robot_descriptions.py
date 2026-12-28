@@ -51,14 +51,14 @@ def load_robot_description(
 
     if joints_list is None:
         if not model_loader.loadModelFromFile(
-            urdf_path, "urdf", get_package_dirs(module)
+            urdf_path, "urdf", get_package_dirs(module, urdf_path)
         ):
             raise ValueError(
                 f"Unable to load {description_name} with iDynTree"
             )
     else:
         if not model_loader.loadReducedModelFromFile(
-            urdf_path, joints_list, "urdf", get_package_dirs(module)
+            urdf_path, joints_list, "urdf", get_package_dirs(module, urdf_path)
         ):
             raise ValueError(
                 f"Unable to load {description_name} with iDynTree"

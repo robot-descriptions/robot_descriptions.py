@@ -47,6 +47,21 @@ class TestXacro(unittest.TestCase):
         os.environ.pop("ROBOT_DESCRIPTIONS_CACHE", None)
         shutil.rmtree(self.cache_dir, ignore_errors=True)
 
+    def test_package_dirs_use_the_resolved_urdf(self):
+        from robot_descriptions._package_dirs import get_package_dirs
+
+        module = types.SimpleNamespace(
+            __name__="robot_descriptions.test_description",
+            XACRO_PATH="template.xacro",
+            PACKAGE_PATH="/tmp/pkg",
+            REPOSITORY_PATH="/tmp/repo",
+        )
+        resolved = os.path.join(self.cache_dir, "custom", "robot.urdf")
+        self.assertEqual(
+            get_package_dirs(module, resolved)[-1],
+            os.path.dirname(resolved),
+        )
+
     def test_urdf_passthrough(self):
         module = types.SimpleNamespace(
             __name__="robot_descriptions.test_description",
