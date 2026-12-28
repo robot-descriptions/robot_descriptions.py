@@ -11,8 +11,8 @@ from typing import Optional
 
 import robomeshcat
 
+from .._package_dirs import get_package_dirs
 from .._xacro import get_urdf_path
-from .pinocchio import get_package_dirs
 
 
 def load_robot_description(
@@ -42,6 +42,6 @@ def load_robot_description(
     urdf_path = get_urdf_path(module, xacro_args=xacro_args)
     robot = robomeshcat.Robot(
         urdf_path=urdf_path,
-        mesh_folder_path=get_package_dirs(module),
+        mesh_folder_path=get_package_dirs(module, urdf_path),
     )
     return robot

@@ -6,11 +6,12 @@ from typing import List
 from ._xacro import get_urdf_path
 
 
-def get_package_dirs(module) -> List[str]:
+def get_package_dirs(module, urdf_path: str | None = None) -> List[str]:
     """Get package directories for a given module.
 
     Args:
         module: Robot description module.
+        urdf_path: Already resolved URDF, including any Xacro overrides.
 
     Returns:
         Package directories.
@@ -21,8 +22,10 @@ def get_package_dirs(module) -> List[str]:
         os.path.dirname(module.PACKAGE_PATH),
         os.path.dirname(module.REPOSITORY_PATH),
     ]
-    if hasattr(module, "URDF_PATH") or hasattr(module, "XACRO_PATH"):
-        package_dirs.append(
-            os.path.dirname(get_urdf_path(module))  # e.g. laikago_description
-        )
+    if urdf_path is None and (
+        hasattr(module, "URDF_PATH") or hasattr(module, "XACRO_PATH")
+    ):
+        urdf_path = get_urdf_path(module)
+    if urdf_path is not None:
+        package_dirs.append(os.path.dirname(urdf_path))
     return package_dirs

@@ -20,6 +20,7 @@ All notable changes to this project will be documented in this file.
 - Bump minimum Python version to 3.11
 - CI: Test core library on Python 3.11 to 3.15
 - Cache paths can have sub-directories, the last of which names the package so that `package://` URIs resolve
+- Reuse the resolved URDF for mesh search paths in iDynTree, Pinocchio and RoboMeshCat
 - Update TRON2 descriptions to tron2-robot-description d81d2a8
 - Update repository commit of Flexiv descriptions
 - Update repository commit of Franka descriptions
